@@ -13,7 +13,10 @@ OUT = SRC.parent / "docs"
 LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/"
 # public view: no internal notes (rates/rental terms), link to studio home page only
 from urllib.parse import urlsplit
-STUDIOS = [{**s, "note": None, "url": "{0.scheme}://{0.netloc}/".format(urlsplit(s["url"])) if s.get("url") else None}
+def _home(u):
+    h = "{0.scheme}://{0.netloc}/".format(urlsplit(u)) if u else None
+    return None if h and re.search(r"verhuur|huren|huur", h) else h
+STUDIOS = [{**s, "note": None, "url": _home(s.get("url"))}
            for s in json.load(open(SRC / "studios.json"))]
 CREDITS = json.load(open(SRC / "credits.json"))
 e = html.escape
