@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bale.baytech.nl/sitemap.xml

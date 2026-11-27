@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    // Public pre-registration form: create only, never read/update/delete from the web.
+    match /registrations/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['type','parentName','email','phone','childName','childAge','city','level','lessonLang','studio','days','message','lang','consent','createdAt','page'])
+        && request.resource.data.parentName is string && request.resource.data.parentName.size() > 1 && request.resource.data.parentName.size() < 120
+        && request.resource.data.email is string && request.resource.data.email.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$') && request.resource.data.email.size() < 200
+        && request.resource.data.consent == true
+        && request.resource.data.createdAt == request.time
+        && (!('message' in request.resource.data) || request.resource.data.message.size() < 2000);
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
