@@ -11,7 +11,10 @@ FIREBASE = {"project": "bale-baytech", "key": "AIzaSyA0HGrHbwQan52lmv7Sn3tcXhDwV
 SRC = Path(__file__).parent
 OUT = SRC.parent / "docs"
 LEAFLET = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/"
-STUDIOS = json.load(open(SRC / "studios.json"))
+# public view: no internal notes (rates/rental terms), link to studio home page only
+from urllib.parse import urlsplit
+STUDIOS = [{**s, "note": None, "url": "{0.scheme}://{0.netloc}/".format(urlsplit(s["url"])) if s.get("url") else None}
+           for s in json.load(open(SRC / "studios.json"))]
 CREDITS = json.load(open(SRC / "credits.json"))
 e = html.escape
 
