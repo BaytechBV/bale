@@ -179,7 +179,7 @@ def page_lessons(lang):
 <section><div class="wrap">{level_cards(lang)}</div></section>
 <section class="soft"><div class="wrap split">{img('lach', p['lang_h'], 'r')}<div><h2>{p['lang_h']}</h2><p>{p['lang_p']}</p><p class="flags"><span>🇳🇱 Nederlands</span><span>🇬🇧 English</span><span>🇹🇷 Türkçe</span></p></div></div></section>
 <section><div class="wrap split rev"><div><h2>{p['struct_h']}</h2><ol class="struct">{struct}</ol></div>{img('barre', p['struct_h'], 'r')}</div></section>
-<section class="soft"><div class="wrap split">{img('podium', p['season_h'], 'r')}<div><h2>{p['bring_h']}</h2><p>{p['bring']}</p><h2>{p['season_h']}</h2><p>{p['season']}</p></div></div></section>
+<section class="soft"><div class="wrap split">{img('dancer', p['season_h'], 'r')}<div><h2>{p['bring_h']}</h2><p>{p['bring']}</p><h2>{p['season_h']}</h2><p>{p['season']}</p></div></div></section>
 {cta_band(lang, T[lang]['home']['cta_h'], T[lang]['home']['cta_p'])}"""
     schema = {"@context": "https://schema.org", "@graph": [org(lang), *courses(lang), crumbs(lang, [(t['nav']['home'], url(lang, 'home')), (p['h1'], url(lang, 'lessons'))])]}
     return p["title"], p["desc"], body, schema, ""
@@ -189,7 +189,7 @@ def page_teacher(lang):
     t, p = T[lang], T[lang]["teacher"]
     paras = "".join(f"<p>{x}</p>" for x in p["p"])
     vals = "".join(f'<div class="card"><h3>{a}</h3><p>{b}</p></div>' for a, b in p["values"])
-    body = f"""<section class="phead"><div class="wrap split"><div><p class="badge">{t['langs_badge']}</p><h1>{p['h1']}</h1><p class="lead">{p['lead']}</p></div>{img('dancer', p['h1'], 'r tall', True)}</div></section>
+    body = f"""<section class="phead"><div class="wrap split"><div><p class="badge">{t['langs_badge']}</p><h1>{p['h1']}</h1><p class="lead">{p['lead']}</p></div>{img('podium', p['h1'], 'r', True)}</div></section>
 <section><div class="wrap narrow">{paras}<p class="note">{p['note']}</p></div></section>
 <section class="soft"><div class="wrap"><h2 class="center">{p['values_h']}</h2><div class="cards three">{vals}</div></div></section>
 {cta_band(lang, T[lang]['home']['cta_h'], T[lang]['home']['cta_p'])}"""
