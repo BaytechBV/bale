@@ -23,8 +23,8 @@ for d in new:
         f["days"] = ", ".join(DAYS[int(i)] for i in f["days"].split(",") if i.isdigit() and int(i) < 7)
     rows = "".join(f"<tr><td style='padding:4px 12px 4px 0;color:#6e5a61'>{LABEL[k]}</td><td><b>{html.escape(str(f[k]))}</b></td></tr>" for k in LABEL if f.get(k))
     subject = f"Yeni bale kaydı: {f.get('childName') or f.get('parentName')} ({f.get('childAge', '?')} yaş, {f.get('city', '?')})"
-    r = requests.post("https://api.eu.mailgun.net/v3/mail.baytech.nl/messages", auth=("api", os.environ["MAILGUN_API_KEY"]), data={
-        "from": "Balletles Nederland <kayit@mail.baytech.nl>", "to": os.environ["MAIL_TO"], "subject": subject,
+    r = requests.post("https://api.eu.mailgun.net/v3/mail.baytech.nl/messages", auth=("api", os.environ["MAILGUN_API_KEY"].strip()), data={
+        "from": "Balletles Nederland <kayit@mail.baytech.nl>", "to": os.environ["MAIL_TO"].strip(), "subject": subject,
         "h:Reply-To": f.get("email", ""), "html": f"<h2 style='font-family:Georgia'>Yeni ön kayıt</h2><table>{rows}</table>"
         "<p style='color:#888;font-size:12px'>bale.baytech.nl · Yanıtla = veliye e-posta</p>"})
     r.raise_for_status()
