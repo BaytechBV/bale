@@ -208,8 +208,7 @@ def page_locations(lang):
     groups = "".join(f'<div class="cgroup"><h3><a href="{url(lang, None, c)}">{e(c)}</a></h3><ul class="slist">{studio_list(lang, CITIES[c])}</ul></div>' for c in sorted(CITY_LIST))
     body = f"""<section class="phead"><div class="wrap"><h1>{p['h1']}</h1><p class="lead">{p['lead']}</p></div></section>
 <section><div class="wrap">{map_block(STUDIOS, '600px')}<p class="note">{p['disclaimer']}</p></div></section>
-<section class="soft"><div class="wrap"><h2>{p['list_h']}</h2><div class="cgrid">{groups}</div></div></section>
-<section><div class="wrap split">{img('studio', p['studio_h'], 'r')}<div><h2>{p['studio_h']}</h2><p>{p['studio_p']}</p><a class="btn" href="{url(lang, 'register')}#studio">{p['studio_btn']}</a></div></div></section>"""
+<section class="soft"><div class="wrap"><h2>{p['list_h']}</h2><div class="cgrid">{groups}</div></div></section>"""
     schema = {"@context": "https://schema.org", "@graph": [org(lang), crumbs(lang, [(t['nav']['home'], url(lang, 'home')), (p['h1'], url(lang, 'locations'))]),
               {"@type": "ItemList", "name": p["h1"], "itemListElement": [{"@type": "ListItem", "position": i + 1, "item": {"@type": "Place", "name": s["name"], "url": s.get("url"),
                "address": {"@type": "PostalAddress", "streetAddress": s.get("address"), "postalCode": s.get("postcode"), "addressLocality": s["city"], "addressCountry": "NL"},
@@ -231,7 +230,6 @@ def page_register(lang):
 <button class="btn lg" type="submit">{f['submit']}</button><p class="msg" role="status" aria-live="polite"></p>"""
     body = f"""<section class="phead"><div class="wrap split"><div><h1>{p['h1']}</h1><p class="lead">{p['lead']}</p><p class="badge">{t['langs_badge']}</p></div>{img('groep', p['h1'], 'r', True)}</div></section>
 <section><div class="wrap narrow">
-<div class="tabs" role="tablist"><a href="#child" role="tab" class="on">{p['tab_child']}</a><a href="#studio" role="tab">{p['tab_studio']}</a></div>
 <form id="child" class="reg" data-type="child" data-ok="{e(p['ok'])}" data-err="{e(p['err'])}">
 <div class="g2"><label>{f['parentName']}<input name="parentName" required autocomplete="name" maxlength="110"></label>
 <label>{f['email']}<input name="email" type="email" required autocomplete="email" maxlength="190"></label>
@@ -244,13 +242,6 @@ def page_register(lang):
 <label>{f['studio']}<input name="studio" list="studios" maxlength="140"><datalist id="studios">{studios}</datalist></label>
 <fieldset><legend>{f['days']}</legend><div class="days">{days}</div></fieldset>
 <label>{f['message']}<textarea name="message" rows="3" maxlength="1900"></textarea></label>{common}</form>
-<form id="studio" class="reg" data-type="studio" hidden data-ok="{e(p['ok'])}" data-err="{e(p['err'])}">
-<div class="g2"><label>{f['studioName']}<input name="studio" required maxlength="140"></label>
-<label>{f['contactName']}<input name="parentName" required maxlength="110"></label>
-<label>{f['email']}<input name="email" type="email" required maxlength="190"></label>
-<label>{f['phone']}<input name="phone" type="tel" maxlength="30"></label>
-<label>{f['city']}<input name="city" list="cities" required maxlength="60"></label></div>
-<label>{f['studioMsg']}<textarea name="message" rows="4" maxlength="1900"></textarea></label>{common}</form>
 </div></section>"""
     schema = {"@context": "https://schema.org", "@graph": [org(lang), crumbs(lang, [(t['nav']['home'], url(lang, 'home')), (p['h1'], url(lang, 'register'))])]}
     return p["title"], p["desc"], body, schema, f'<script>window.FB={json.dumps(FIREBASE)}</script>'
